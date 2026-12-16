@@ -17,6 +17,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+revision = ["torch-geometric==2.5.3"]
 dev = ["pytest>=8,<9", "ruff>=0.6,<1"]
 
 [project.scripts]

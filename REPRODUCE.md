@@ -2,6 +2,8 @@
 
 [返回首页](README.md) · [基础操作](QUICKSTART.md) · [训练与评估源码](src/igat_lp/study.py)
 
+另见[Cora 末层遮蔽、五种子独立训练和旧权重复验](PAPER_REPRODUCTION.md)。该实验使用独立的输入配置、检查点与数值基准。
+
 ## 1. 准备数据
 
 默认使用 NetworkX 自带的空手道俱乐部网络。`--format csv` 读取 `source,target`，`--format cora` 读取空白分隔的两列引用记录。`--format planetoid` 只读可信本地 `ind.cora.graph` 的整数邻接表，忽略文本属性与类别。切勿加载来源不明的二进制文件。

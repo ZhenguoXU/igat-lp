@@ -1,0 +1,23 @@
+{
+  "protocol": "revision-holdout",
+  "seed": 46,
+  "torch": "2.2.1+cpu",
+  "pyg": "2.5.3",
+  "input_sha256": "58f13302f39dde8852dad6fe6d15b89b077b6d7f837626bce671ef80344b383d",
+  "weights_sha256": "64f9a20f7455edd8da043e074c6c5f05a35e076c1c23b2a0a058fc56fdfec1d0",
+  "support": 4751,
+  "positive": 527,
+  "negative": 527,
+  "endpoints": 1431,
+  "eligible": 1101,
+  "auc": 0.6891322116163598,
+  "top_drop": 0.015635745636933818,
+  "other_drop": 0.010425630740758062,
+  "other_trials": [
+    0.011032337278426119,
+    0.010873909458500974,
+    0.009705504286552813,
+    0.012229547508542327,
+    0.008286855171768082
+  ]
+}
