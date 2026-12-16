@@ -1,43 +1,52 @@
 # IGAT-LP · Interpretable link prediction
 
-仅用网络结构预测潜在连接，展示模型在两个端点上选择了哪些邻居，并用删边实验检查这些邻居对预测分数的影响。
+[![CPU checks](https://github.com/chrisxu003/igat-lp/actions/workflows/test.yml/badge.svg)](https://github.com/chrisxu003/igat-lp/actions/workflows/test.yml)
+
+在不含测试边的传播图上学习表示，对同一组预测逐次删除高注意力边与等量随机边，检验预测对邻居的敏感程度。
 
 Structure-only link prediction with adaptive neighbor selection and graph attention.
 
-[![CPU checks](https://github.com/chrisxu003/igat-lp/actions/workflows/test.yml/badge.svg)](https://github.com/chrisxu003/igat-lp/actions/workflows/test.yml)
+[核心模型](src/igat_lp/model.py) · [实验实现](src/igat_lp/study.py) · [复验指南](REPRODUCE.md) · [基础示例](QUICKSTART.md) · [关键测试](tests/test_holdout.py)
 
-## 快速运行
+## 结构链路预测与全测试集删边验证
 
-在仓库根目录使用 Python 3.11 虚拟环境。以下命令安装 CPU 版 PyTorch，运行示例并执行测试。无需下载研究数据或预训练权重。
+**Cora**
+
+采用 Planetoid 版 Cora 的 2,708 个节点和 5,278 条无向边。每个种子的测试集含 528 条正边和 528 条负边。下表是当前实现的独立实验结果，训练 12 轮，使用 7、19、42 三个种子。数值为跨种子均值和总体标准差。
+
+| 指标 | 均值 | 标准差 |
+| --- | ---: | ---: |
+| IGAT ROC-AUC | 0.5023 | 0.0098 |
+| 共同邻居 ROC-AUC | 0.6305 | 0.0112 |
+| Adamic–Adar ROC-AUC | 0.6307 | 0.0110 |
+| 度乘积 ROC-AUC | 0.6169 | 0.0171 |
+| 高注意力删边 AUC 降幅 | -0.0207 | 0.0092 |
+| 随机删边 AUC 降幅 | -0.0077 | 0.0057 |
+| 高注意力删边平均绝对分数变化 | 0.3646 | 0.0179 |
+| 随机删边平均绝对分数变化 | 0.1089 | 0.0032 |
+
+当前分割和训练轮次下，IGAT 在 Cora 上的 AUC 低于三组启发式基线。高注意力边对应更大的分数变化，但 AUC 降幅为负代表删除后排序反而改善。分数敏感性和有益贡献是两个问题。此协议变动会同时改变结构特征和聚合邻域，不能从中推断因果贡献。
+
+[查看逐种子记录](benchmarks/case.json) · [数据要求与评估口径](REPRODUCE.md)
+
+## 从安装到复验
+
+在仓库根目录使用干净的 Python 3.11 虚拟环境。以下命令使用空手道俱乐部网络，无需下载研究数据。四轮短训练用于检查数值可复现性。上表的实际数据实验另见[完整命令](REPRODUCE.md)。
 
 ```bash
 python -m pip install torch==2.2.1 --index-url https://download.pytorch.org/whl/cpu
-python -m pip install -e ".[dev]"
-python -m igat_lp --input examples/edges.csv --epochs 10 --ablate
+python -m pip install -c constraints-cpu.txt -e ".[dev]"
 python -m pytest -q
+python -m igat_lp.research --epochs 4 --seeds 7 19 42 --out outputs/reference
+python -m igat_lp.research --out outputs/reference --verify
 ```
 
-## 输入与评估
+训练保存每个种子的模型与 `report.json`。最后一条命令在新进程中加载检查点，重新计算评估结果，发生偏差时以非零状态退出。要与已提交的[数值基准](benchmarks/reference.json)核对，可在最后一条命令末尾加 `--reference benchmarks/reference.json`。
 
-[边表](examples/edges.csv) 使用 `source,target` 两列。节点标识可以是字符串，输入至少需要 5 条不同的无向边和足够的未连接节点对。反向重复边自动合并，自环会被拒绝。
+## 研究范围
 
-[评估代码](src/igat_lp/experiment.py) 固定随机种子后划分三组互斥的边。约 60% 用于消息传播，约 20% 用于训练解码目标，其余用于测试。负例从已知边的补集中采样，训练和测试各自保持正负样本数相同。测试边的两个方向均不进入传播图。
+此处记录本仓库的评估协议和本次 CPU 实验。原始研究数据、历史权重与整套论文对照实验未随仓库分发。
 
-[编码器](src/igat_lp/model.py) 从度中心性和 HITS 分数构建节点特征。两层注意力按当前表示重算相似性和邻居选择。解码器输出两端表示的余弦相似度。
-
-## 怎样读输出
-
-| 字段 | 含义 |
-| --- | --- |
-| `test_roc_auc` | 测试集中正例分数高于负例的排序能力 |
-| `example_edge`、`cosine_score` | 一条留出正边及其余弦分数 |
-| `last_layer_attention` | 这条边两个端点在最后一层选中的邻居与归一化权重 |
-| `edge_sensitivity` | 加入 `--ablate` 时，逐条移除端点关联的传播边，再计算同一对节点的分数 |
-
-删边时固定模型参数，两个方向同时移除。`top_score_drop` 是移除最高注意力邻居对应边后的分数降幅。`uniform_mean_drop` 是枚举该端点所有关联边所得的平均降幅，包含最高权重边。负数表示删边后分数上升。该对照只解释一个样本，注意力大小本身无法证明因果关系。大图可省略 `--ablate` 以减少重复编码。
-
-## 相关论文
+## 相关研究
 
 Xu, Z., Li, J., Moulitsas, I. *An interpretable link prediction model based on Graph Attention Networks*. Physica A: Statistical Mechanics and its Applications, 2026, 700, 131927.
-
-这里提供模型与单图评估入口。示例图用于检验流程，论文中的多数据集基准和完整消融实验不在此示例范围内。

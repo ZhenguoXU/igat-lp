@@ -1,0 +1,105 @@
+{
+  "config": {
+    "budget": 0.2,
+    "epochs": 4,
+    "format": "karate",
+    "seeds": [
+      7,
+      19,
+      42
+    ],
+    "trials": 5,
+    "width": 16
+  },
+  "input_sha256": "builtin-v1",
+  "project": "igat_lp",
+  "runs": [
+    {
+      "metrics": {
+        "adamic_adar_auc": 0.4375,
+        "ap": 0.37536525974025975,
+        "common_neighbors_auc": 0.4453125,
+        "degree_product_auc": 0.59375,
+        "random_absolute_change": 0.11341237016022206,
+        "random_auc_drop": -0.075,
+        "roc_auc": 0.171875,
+        "top_absolute_change": 0.323416143655777,
+        "top_auc_drop": -0.09375
+      },
+      "seed": 7
+    },
+    {
+      "metrics": {
+        "adamic_adar_auc": 0.453125,
+        "ap": 0.5571581196581197,
+        "common_neighbors_auc": 0.453125,
+        "degree_product_auc": 0.5234375,
+        "random_absolute_change": 0.07351024635136127,
+        "random_auc_drop": 0.03125,
+        "roc_auc": 0.53125,
+        "top_absolute_change": 0.32548442482948303,
+        "top_auc_drop": -0.109375
+      },
+      "seed": 19
+    },
+    {
+      "metrics": {
+        "adamic_adar_auc": 0.7265625,
+        "ap": 0.454040404040404,
+        "common_neighbors_auc": 0.6875,
+        "degree_product_auc": 0.71875,
+        "random_absolute_change": 0.0753772273659706,
+        "random_auc_drop": -0.0828125,
+        "roc_auc": 0.375,
+        "top_absolute_change": 0.31548011302948,
+        "top_auc_drop": -0.09375
+      },
+      "seed": 42
+    }
+  ],
+  "runtime": {
+    "device": "CPU",
+    "python": "3.11",
+    "system": "Windows",
+    "torch": "2.2.1"
+  },
+  "schema": 1,
+  "summary": {
+    "adamic_adar_auc": {
+      "mean": 0.5390625,
+      "sd": 0.13273588476431936
+    },
+    "ap": {
+      "mean": 0.46218792781292783,
+      "sd": 0.07443989784605448
+    },
+    "common_neighbors_auc": {
+      "mean": 0.5286458333333334,
+      "sd": 0.1123721302624553
+    },
+    "degree_product_auc": {
+      "mean": 0.6119791666666666,
+      "sd": 0.0807711584337022
+    },
+    "random_absolute_change": {
+      "mean": 0.08743328129251798,
+      "sd": 0.01838579521123626
+    },
+    "random_auc_drop": {
+      "mean": -0.042187499999999996,
+      "sd": 0.05202601012154081
+    },
+    "roc_auc": {
+      "mean": 0.359375,
+      "sd": 0.14712965512318266
+    },
+    "top_absolute_change": {
+      "mean": 0.32146022717158,
+      "sd": 0.004312058334313609
+    },
+    "top_auc_drop": {
+      "mean": -0.09895833333333333,
+      "sd": 0.00736569563735987
+    }
+  }
+}

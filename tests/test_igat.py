@@ -1,7 +1,9 @@
 from unittest.mock import patch
+
 import pytest
 import torch
-from igat_lp.experiment import split_edges, fit
+
+from igat_lp.experiment import fit, split_edges
 from igat_lp.model import IGAT
 
 EDGES = [(i, (i + k) % 15) for i in range(15) for k in (1, 2)]
