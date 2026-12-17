@@ -2,7 +2,7 @@
 
 *Interpretable link prediction from graph structure alone*
 
-[![CPU checks](https://github.com/chrisxu003/igat-lp/actions/workflows/test.yml/badge.svg)](https://github.com/chrisxu003/igat-lp/actions/workflows/test.yml)　[单条边示例](QUICKSTART.md) · [编码器](src/igat_lp/model.py) · [全测试集实验](src/igat_lp/study.py)
+[![CPU checks](https://github.com/ZhenguoXU/igat-lp/actions/workflows/test.yml/badge.svg)](https://github.com/ZhenguoXU/igat-lp/actions/workflows/test.yml)　[单条边示例](QUICKSTART.md) · [编码器](src/igat_lp/model.py) · [全测试集实验](src/igat_lp/study.py)
 
 当节点属性缺失、只能看到部分连接时，模型为什么给两个节点打出高分？IGAT-LP 保留了每个端点选中的邻居和对应的注意力权重。通过重新编码删边后的图，还可以直接测量这个判断有多依赖某一条连接。
 
